@@ -1,0 +1,161 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if text_otp_v2 %}
+      <div class="alert alert-info">{{ text_otp_v2 }}</div>
+    {% endif %}
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="module_kolaysms_status" value="0"/>
+                <input type="checkbox" name="module_kolaysms_status" value="1" id="input-status" class="form-check-input"{% if module_kolaysms_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-token" class="col-sm-2 col-form-label">{{ entry_token }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="module_kolaysms_token" value="" placeholder="{% if token_saved %}{{ text_token_saved }}{% endif %}" id="input-token" class="form-control" autocomplete="off"/>
+              <div class="form-text">{{ help_token|raw }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_ascii_mode }}</label>
+            <div class="col-sm-10">
+              <div class="form-check">
+                <input type="hidden" name="module_kolaysms_ascii_mode" value="0"/>
+                <input type="checkbox" name="module_kolaysms_ascii_mode" value="1" id="input-ascii" class="form-check-input"{% if module_kolaysms_ascii_mode %} checked{% endif %}/>
+                <label class="form-check-label" for="input-ascii">{{ entry_ascii_mode }}</label>
+              </div>
+              <div class="form-text">{{ help_ascii_mode }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-admin-phone" class="col-sm-2 col-form-label">{{ entry_admin_phone }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="module_kolaysms_admin_phone" value="{{ module_kolaysms_admin_phone }}" placeholder="0532 123 45 67" id="input-admin-phone" class="form-control"/>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_admin_new_order }}</label>
+            <div class="col-sm-10">
+              <div class="form-check">
+                <input type="hidden" name="module_kolaysms_admin_new_order" value="0"/>
+                <input type="checkbox" name="module_kolaysms_admin_new_order" value="1" id="input-admin-new-order" class="form-check-input"{% if module_kolaysms_admin_new_order %} checked{% endif %}/>
+                <label class="form-check-label" for="input-admin-new-order">{{ entry_admin_new_order }}</label>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-admin-template" class="col-sm-2 col-form-label">{{ entry_admin_template }}</label>
+            <div class="col-sm-10">
+              <textarea name="module_kolaysms_admin_template" id="input-admin-template" rows="3" class="form-control">{{ module_kolaysms_admin_template }}</textarea>
+              <div class="form-text">{{ text_placeholders }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_log_enabled }}</label>
+            <div class="col-sm-10">
+              <div class="form-check">
+                <input type="hidden" name="module_kolaysms_log_enabled" value="0"/>
+                <input type="checkbox" name="module_kolaysms_log_enabled" value="1" id="input-log" class="form-check-input"{% if module_kolaysms_log_enabled %} checked{% endif %}/>
+                <label class="form-check-label" for="input-log">{{ entry_log_enabled }}</label>
+              </div>
+            </div>
+          </div>
+          <h3>{{ entry_status_templates }}</h3>
+          <p class="form-text">{{ text_placeholders }}</p>
+          {% for status in order_statuses %}
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label">{{ status.name }}</label>
+              <div class="col-sm-10">
+                <textarea name="module_kolaysms_status_template[{{ status.id }}]" rows="2" class="form-control">{{ status.template }}</textarea>
+              </div>
+            </div>
+          {% endfor %}
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-header">{{ button_test }}</div>
+      <div class="card-body">
+        {% if test_result %}
+          <div class="alert alert-{{ test_ok ? 'success' : 'danger' }}">{{ test_result }}</div>
+        {% endif %}
+        <form id="form-test" action="{{ test }}" method="post">
+          <div class="row mb-3">
+            <label for="input-test-phone" class="col-sm-2 col-form-label">{{ entry_test_phone }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="test_phone" value="" placeholder="{{ entry_test_phone }}" id="input-test-phone" class="form-control"/>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">{{ button_test }}</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-header">{{ text_log }}</div>
+      <div class="card-body">
+        <form action="{{ clear_log }}" method="post" class="mb-3" onsubmit="return confirm('{{ text_confirm_clear }}');">
+          <button type="submit" class="btn btn-secondary">{{ button_clear_log }}</button>
+        </form>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th>{{ column_date }}</th>
+                <th>{{ column_phone }}</th>
+                <th>{{ column_status }}</th>
+                <th>{{ column_context }}</th>
+                <th>{{ column_message }}</th>
+                <th>{{ column_message_id }}</th>
+                <th>{{ column_error }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if logs %}
+                {% for log in logs %}
+                  <tr>
+                    <td>{{ log.date_added }}</td>
+                    <td>{{ log.phone }}</td>
+                    <td>{{ log.status }}</td>
+                    <td>{{ log.context }}</td>
+                    <td>{{ log.message }}</td>
+                    <td>{{ log.message_id }}</td>
+                    <td>{{ log.error }}</td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="7">{{ text_no_logs }}</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

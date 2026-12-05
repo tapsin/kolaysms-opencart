@@ -1,0 +1,38 @@
+<?php
+
+$_['heading_title']          = 'KolaySMS';
+$_['text_extension']         = 'Eklentiler';
+$_['text_success']           = 'Başarılı: KolaySMS ayarları kaydedildi!';
+$_['text_edit']              = 'KolaySMS ayarları';
+$_['text_log']               = 'Gönderim günlüğü';
+$_['text_token_saved']       = 'Kayıtlı (korumak için boş bırakın)';
+$_['text_placeholders']      = 'Yer tutucular: {order_id}, {firstname}, {lastname}, {telephone}, {email}, {status}, {total}, {currency}, {store_name}, {comment}, {date}';
+$_['text_test_sent']         = 'Test SMS’i başarıyla gönderildi.';
+$_['text_test_failed']       = 'Test SMS’i gönderilemedi. Anahtarı, telefon numarasını ve günlüğü kontrol edin.';
+$_['text_no_logs']           = 'Günlük kaydı bulunamadı.';
+$_['text_confirm_clear']     = 'Tüm günlük temizlensin mi?';
+$_['text_otp_v2']            = 'Müşteri kaydında telefonla OTP doğrulaması sonraki bir sürümde planlanmıştır.';
+$_['help_token']             = 'API anahtarınızı <a href="https://kolaysms.com.tr" target="_blank" rel="noopener">kolaysms.com.tr</a> adresinden alın. KolaySMS hesabı gerekir. Kayıtlı anahtarı korumak için alanı boş bırakın.';
+$_['help_ascii_mode']        = 'KolaySMS UTF-8 kabul eder; ancak bazı operatörler Türkçe karakter içeren iletileri teslim etmeyebilir. Vurgu işaretli metnin ulaştığını doğrulamadıysanız bu seçeneği açık bırakın. UTF-8 olarak değiştirmeden göndermek için işaretini kaldırın. ASCII kipi önerilen varsayılandır.';
+$_['entry_status']           = 'Durum';
+$_['entry_token']            = 'API anahtarı';
+$_['entry_ascii_mode']       = 'Türkçe karakterleri ASCII’ye dönüştür (önerilen varsayılan)';
+$_['entry_admin_phone']      = 'Yönetici telefonu (yeni sipariş SMS’i)';
+$_['entry_admin_new_order']  = 'Yeni siparişte yönetici telefonuna SMS gönder';
+$_['entry_admin_template']   = 'Yönetici yeni sipariş şablonu';
+$_['entry_status_templates'] = 'Sipariş durumuna göre müşteri SMS şablonları (atlamak için boş bırakın)';
+$_['entry_log_enabled']      = 'Gönderilen iletilerin günlüğünü tut';
+$_['entry_test_phone']       = 'Test telefon numarası';
+$_['button_test']            = 'Test SMS’i gönder';
+$_['button_clear_log']       = 'Günlüğü temizle';
+$_['column_date']            = 'Tarih';
+$_['column_phone']           = 'Telefon';
+$_['column_status']          = 'Durum';
+$_['column_context']         = 'Bağlam';
+$_['column_message']         = 'İleti';
+$_['column_message_id']      = 'İleti kimliği';
+$_['column_error']           = 'Hata';
+$_['error_permission']       = 'Uyarı: KolaySMS’i değiştirme izniniz yok!';
+$_['error_phone']            = 'Geçersiz Türkiye cep numarası.';
+$_['error_token']            = 'API anahtarı eksik.';
+$_['error_message']          = 'İleti boş.';

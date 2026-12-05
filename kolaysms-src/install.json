@@ -1,0 +1,7 @@
+{
+  "name": "KolaySMS",
+  "version": "1.0.0",
+  "author": "Sercan TAPSIN",
+  "link": "https://kolaysms.com.tr",
+  "description": "Send order-status and admin SMS through KolaySMS. A KolaySMS account is required."
+}

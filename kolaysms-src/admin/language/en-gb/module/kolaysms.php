@@ -1,0 +1,38 @@
+<?php
+
+$_['heading_title']          = 'KolaySMS';
+$_['text_extension']         = 'Extensions';
+$_['text_success']           = 'Success: You have modified KolaySMS!';
+$_['text_edit']              = 'KolaySMS settings';
+$_['text_log']               = 'Sent-message log';
+$_['text_token_saved']       = 'Saved (leave blank to keep)';
+$_['text_placeholders']      = 'Placeholders: {order_id}, {firstname}, {lastname}, {telephone}, {email}, {status}, {total}, {currency}, {store_name}, {comment}, {date}';
+$_['text_test_sent']         = 'Test SMS sent successfully.';
+$_['text_test_failed']       = 'Test SMS failed. Check the token, the phone number and the log.';
+$_['text_no_logs']           = 'No log entries found.';
+$_['text_confirm_clear']     = 'Clear the entire log?';
+$_['text_otp_v2']            = 'Phone OTP at customer registration is planned for a future version.';
+$_['help_token']             = 'Get your API token from <a href="https://kolaysms.com.tr" target="_blank" rel="noopener">kolaysms.com.tr</a>. A KolaySMS account is required. Leave the field blank to keep the saved token.';
+$_['help_ascii_mode']        = 'KolaySMS accepts UTF-8, but some mobile operators may not deliver messages that contain Turkish characters. Leave this enabled unless you have confirmed delivery of accented text. Uncheck it to send UTF-8 unchanged. ASCII mode is the recommended default.';
+$_['entry_status']           = 'Status';
+$_['entry_token']            = 'API token';
+$_['entry_ascii_mode']       = 'Transliterate Turkish characters to ASCII (recommended default)';
+$_['entry_admin_phone']      = 'Admin phone (new-order SMS)';
+$_['entry_admin_new_order']  = 'Send a new-order SMS to the admin phone';
+$_['entry_admin_template']   = 'Admin new-order template';
+$_['entry_status_templates'] = 'Customer SMS templates by order status (leave a status blank to skip it)';
+$_['entry_log_enabled']      = 'Keep a sent-message log';
+$_['entry_test_phone']       = 'Test phone number';
+$_['button_test']            = 'Send test SMS';
+$_['button_clear_log']       = 'Clear log';
+$_['column_date']            = 'Date';
+$_['column_phone']           = 'Phone';
+$_['column_status']          = 'Status';
+$_['column_context']         = 'Context';
+$_['column_message']         = 'Message';
+$_['column_message_id']      = 'Message ID';
+$_['column_error']           = 'Error';
+$_['error_permission']       = 'Warning: You do not have permission to modify KolaySMS!';
+$_['error_phone']            = 'Invalid Turkish mobile number.';
+$_['error_token']            = 'API token is missing.';
+$_['error_message']          = 'Message is empty.';
